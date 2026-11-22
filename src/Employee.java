@@ -5,12 +5,12 @@ public class Employee {
     private String position;
     private LeaveBalance leaveBalance;
 
-    public Employee(String employeeId, String name, String department, String position, LeaveBalance leaveBalance) {
+    public Employee(String employeeId, String name, String department, String position, int totalLeave) {
         this.employeeId = employeeId;
         this.name = name;
         this.department = department;
         this.position = position;
-        this.leaveBalance = leaveBalance;
+        this.leaveBalance = new LeaveBalance(totalLeave, 0);
 
     }
     public String getEmployeeId() {
@@ -19,6 +19,10 @@ public class Employee {
 
     public String getName() {
         return name;
+    }
+
+    public LeaveBalance getLeaveBalance() {
+        return leaveBalance;
     }
 
     public String getEmployeeInfo() {
