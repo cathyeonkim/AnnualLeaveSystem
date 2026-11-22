@@ -26,7 +26,7 @@ public class Employee {
     }
 
     public String getEmployeeInfo() {
-        return "사번: " + getEmployeeId() + "이름: " + getName() + "부서: " + department + "직급: " + position;
+        return "사번: " + getEmployeeId() + "  이름: " + getName() + "  부서: " + department + "  직급: " + position;
 
     }
 

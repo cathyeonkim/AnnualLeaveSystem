@@ -24,7 +24,7 @@ public class LeaveBalance {
     }
 
     public String getLeaveInfo(){
-        return "총연차: " + totalLeave + "사용 연차: " + usedLeave + "잔여 연차: " + getRemainingLeave();
+        return "총연차: " + totalLeave + "  사용 연차: " + usedLeave + "  잔여 연차: " + getRemainingLeave();
 
     }
 
