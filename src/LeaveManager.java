@@ -11,13 +11,13 @@ public class LeaveManager {
     public void addEmployee(Employee employee) {
         employees.add(employee);
     }
+
     public Employee findEmployee(String employeeId) {
         for (int i = 0; i < employees.size(); i++) {
             Employee employee = employees.get(i);
             if( employeeId.equals(employee.getEmployeeId())) {
                 return employee;
             }
-            return null;
 
         }
 
@@ -25,6 +25,25 @@ public class LeaveManager {
 
     }
     public boolean requestLeave(LeaveRequest request) {
+        Employee employee = findEmployee(request.getEmployeeId());
+        if (employee == null) {
+            return false;
+        }
+        int requestLeaveCount = 0;
+
+        for (LeaveRequest leaveRequest : leaveRequests) {
+            if (leaveRequest.getEmployeeId().equals(request.getEmployeeId())) {
+                requestLeaveCount += request.getLeaveDays();
+
+            }
+        }
+        int availableLeaveCount = employee.getLeaveBalance().getRemainingLeave() - requestLeaveCount;
+        if (request.getLeaveDays() > availableLeaveCount) {
+            return false;
+
+        }
+        leaveRequests.add(request);
+
 
     }
     public boolean approveRequest(String requestId) {

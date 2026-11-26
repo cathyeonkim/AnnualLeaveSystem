@@ -40,6 +40,30 @@ public class LeaveRequest {
 
     }
 
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public String getEmployeeId() {
+        return employeeId;
+    }
+
+    public int getStartDate() {
+        return startDate;
+    }
+
+    public int getEndDate() {
+        return endDate;
+    }
+
+    public int getLeaveDays() {
+        return leaveDays;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
     public String getRequestInfo() {
         return "직원: " + employeeId + "기간: " + startDate + "~" + endDate + "신청일수: " + leaveDays + "사유: " + reason + "상태: " + status;
 
