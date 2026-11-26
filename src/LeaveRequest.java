@@ -21,7 +21,7 @@ public class LeaveRequest {
         if (!"PENDING".equals(this.status)) {
             return false;
         }
-        this.status = "APROVED";
+        this.status = "APPROVED";
         return true;
 
     }
