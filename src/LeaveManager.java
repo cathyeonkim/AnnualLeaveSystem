@@ -9,6 +9,7 @@ public class LeaveManager {
         this.leaveRequests = new ArrayList<>();
     }
     public void addEmployee(Employee employee) {
+
         employees.add(employee);
     }
 
@@ -43,14 +44,60 @@ public class LeaveManager {
 
         }
         leaveRequests.add(request);
-
-
+        return true;
     }
+
     public boolean approveRequest(String requestId) {
+        LeaveRequest leaveRequest = findLeaveRequest(requestId);
+        if (leaveRequest == null) {
+            return false;
 
+        }
+
+        Employee employee = findEmployee(leaveRequest.getEmployeeId());
+        if (employee == null) {
+            return false;
+        }
+
+        int resultCode = employee.getLeaveBalance().useLeave(leaveRequest.getLeaveDays());
+        if (resultCode == -9) {
+            return false;
+
+        }
+
+        boolean isApprove = leaveRequest.approve();
+        if(!isApprove) {
+            return false;
+
+        }
+
+        return true;
     }
-    public boolean rejectRequest(String requestId) {
 
+    public boolean rejectRequest(String requestId) {
+        LeaveRequest leaveRequest = findLeaveRequest(requestId);
+        if (leaveRequest == null) {
+
+            return false;
+        }
+
+        boolean isReject = leaveRequest.reject();
+        if(!isReject) {
+            return false;
+
+        }
+
+        return true;
+    }
+
+    private LeaveRequest findLeaveRequest(String requestId) {
+        for (LeaveRequest leaveRequest : leaveRequests) {
+            if (leaveRequest.getRequestId().equals(requestId)) {
+                return leaveRequest;
+            }
+
+        }
+        return null;
     }
 
     public ArrayList<Employee> getEmployees() {
