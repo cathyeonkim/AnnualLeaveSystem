@@ -17,12 +17,12 @@ public class LeaveRequest {
         this.status = "PENDING";
     }
 
-    public boolean approve() {
+    public int approve() {
         if (!"PENDING".equals(this.status)) {
-            return false;
+            return -9;
         }
         this.status = "APPROVED";
-        return true;
+        return 0;
 
     }
 
