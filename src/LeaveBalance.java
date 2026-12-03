@@ -12,16 +12,16 @@ public class LeaveBalance {
 
     }
 
-    public boolean useLeave(int days) {
+    public int useLeave(int days) {
         if ( days <= 0) {
-            return false;
+            return -9;
         }
         if (getRemainingLeave() < days) {
-            return false;
+            return -9;
         }
         else {
             usedLeave += days;
-            return true;
+            return 1;
         }
 
     }
