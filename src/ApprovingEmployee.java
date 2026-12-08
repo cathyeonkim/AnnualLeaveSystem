@@ -7,7 +7,7 @@ public class ApprovingEmployee {
     }
 
     public boolean approveRequest(LeaveManager leaveManager, String requestId) {
-        if (leaveManager == null || requestId == null || requestId.isBlank()) {
+        if (leaveManager == null || requestId == null || requestId.equals("")) {
             return false;
 
         }
@@ -17,7 +17,7 @@ public class ApprovingEmployee {
     }
 
     public boolean rejectRequest(LeaveManager leaveManager, String requestId) {
-        if (leaveManager == null || requestId == null || requestId.isBlank()) {
+        if (leaveManager == null || requestId == null || requestId.equals("")) {
 
             return false;
         }
