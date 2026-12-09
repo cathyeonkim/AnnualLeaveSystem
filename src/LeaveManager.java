@@ -110,4 +110,8 @@ public class LeaveManager {
 
     }
 
+    public ArrayList<LeaveRequest> getLeaveRequests() {
+        return leaveRequests;
+    }
+
 }
