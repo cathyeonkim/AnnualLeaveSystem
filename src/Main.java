@@ -1,47 +1,122 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
-
-    static void main() {
-        Employee employee = new Employee("2025011893", "김서연", "디지털보안학과", "2학년", 10);
-
-        System.out.println(employee.getEmployeeInfo());
-        System.out.println(employee.getLeaveBalance().getLeaveInfo());
-
-        LeaveRequest leaveRequest = new LeaveRequest("2025011893", "0000000000", 20261201, 20261203, 3, "개인 여행 및 휴식");
-
-        System.out.println("초기상태: " + leaveRequest.getStatus());
-        System.out.println("승인결과: " + leaveRequest.approve());
-        System.out.println("승인 후 상태: " + leaveRequest.getStatus());
-        System.out.println("중복 승인결과: " + leaveRequest.approve());
-        System.out.println("승인 후 반려시도결과: " + leaveRequest.reject());
-        System.out.println("최종 상태: " + leaveRequest.getStatus());
-
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
         LeaveManager leaveManager = new LeaveManager();
-        Employee employee1 = new Employee("E001", "치이카와", "디지털보안학과", "2학년", 10);
-        Employee employee2 = new Employee("E002", "하치와레", "디지털보안학과", "2학년", 10);
-        Employee employee3 = new Employee("E003", "우사기", "디짙털보안학과", "2학년", 10);
+
+        // 회사 및 부서 생성 후 연결
+        Company company = new Company("Company");
+        Department dept1 = new Department("A");
+        Department dept2 = new Department("B");
+        company.addDepartment(dept1);
+        company.addDepartment(dept2);
+
+
+        Employee employee1 = new Employee("1", "치이카와", "A", "사원", 10);
+        Employee employee2 = new Employee("2", "하치와레", "A", "팀장", 10);
+        Employee employee3 = new Employee("3", "우사기", "B", "사원", 10);
 
         leaveManager.addEmployee(employee1);
         leaveManager.addEmployee(employee2);
         leaveManager.addEmployee(employee3);
 
-        System.out.println("직원 목록 조회");
-        ArrayList<Employee> employees = leaveManager.getEmployees();
+        dept1.addEmployee(employee1);
+        dept1.addEmployee(employee2);
+        dept2.addEmployee(employee3);
 
+        int menu;
 
-
-        for (int i = 0; i < employees.size(); i++) {
-            Employee emp = employees.get(i);
+        while (true) {
             System.out.println();
-            System.out.println(emp.getEmployeeInfo());
-            System.out.println(emp.getLeaveBalance().getLeaveInfo());
+            System.out.println("회사 연차관리 시스템");
+            System.out.println("1. 직원 목록 조회");
+            System.out.println("2. 잔여 연차 조회");
+            System.out.println("3. 연차 신청");
+            System.out.println("4. 연차 신청 목록 조회");
+            System.out.println("5. 프로그램 종료");
+            System.out.print("메뉴 번호를 입력하세요: ");
+
+            menu = scanner.nextInt();
+            System.out.println();
+
+            // 1. 직원 목록 조회
+            if (menu == 1) {
+                System.out.println("직원 목록");
+                ArrayList<Employee> employees = leaveManager.getEmployees();
+                for (int i = 0; i < employees.size(); i++) {
+                    Employee emp = employees.get(i);
+                    System.out.println();
+                    System.out.println(emp.getEmployeeInfo());
+                }
+
+
+            }
+            // 2. 잔여 연차 조회
+            else if (menu == 2) {
+                System.out.print("조회할 사번: ");
+                String employeeId = scanner.next();
+
+                Employee emp = leaveManager.findEmployee(employeeId);
+                System.out.println();
+                if (emp != null) {
+                    System.out.println(emp.getLeaveBalance().getLeaveInfo());
+                }
+                else {
+                    System.out.println("해당 사번의 직원을 찾을 수 없습니다.");
+                }
+
+
+            }
+            // 3. 연차 신청
+            else if (menu == 3) {
+                System.out.print("신청 번호: ");
+                String requestId = scanner.next();
+                System.out.print("사번: ");
+                String employeeId = scanner.next();
+                System.out.print("시작일: ");
+                int startDate = scanner.nextInt();
+                System.out.print("종료일: ");
+                int endDate = scanner.nextInt();
+                System.out.print("신청 일수: ");
+                int leaveDays = scanner.nextInt();
+                System.out.print("신청 사유: ");
+                String reason = scanner.next();
+
+                Employee applicant = leaveManager.findEmployee(employeeId);
+                RequestingEmployee requestingEmployee = new RequestingEmployee(applicant);
+                LeaveRequest request = new LeaveRequest(requestId, employeeId, startDate, endDate, leaveDays, reason);
+
+                boolean result = requestingEmployee.requestLeave(leaveManager, request);
+                System.out.println();
+                if (result) {
+                    System.out.println("연차 신청이 완료되었습니다.");
+                }
+                else {
+                    System.out.println("연차 신청에 실패했습니다.");
+                }
+
+
+            }
+            // 4. 연차 신청 목록 조회
+            else if (menu == 4) {
+                System.out.println("연차 신청 목록");
+                ArrayList<LeaveRequest> requests = leaveManager.getLeaveRequests();
+                for (int i = 0; i < requests.size(); i++) {
+                    System.out.println();
+                    System.out.println(requests.get(i).getRequestInfo());
+                }
+
+            }
+            // 프로그램 종료
+            else {
+                System.out.println("프로그램을 종료합니다.");
+                break;
+            }
+
         }
 
-
-
-
+        scanner.close();
     }
-
-
 }
