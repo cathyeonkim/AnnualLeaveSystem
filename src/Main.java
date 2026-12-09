@@ -35,7 +35,11 @@ public class Main {
             System.out.println("2. 잔여 연차 조회");
             System.out.println("3. 연차 신청");
             System.out.println("4. 연차 신청 목록 조회");
-            System.out.println("5. 프로그램 종료");
+            System.out.println("5. 연차승인");
+            System.out.println("6. 연차반려");
+
+
+
             System.out.print("메뉴 번호를 입력하세요: ");
 
             menu = scanner.nextInt();
@@ -109,9 +113,67 @@ public class Main {
                 }
 
             }
+            // 5. 연차 승인
+
+            else if (menu == 5) {
+                System.out.print("승인 직원 사번: ");
+                String approverId = scanner.next();
+
+                System.out.print("승인할 신청 번호: ");
+                String requestId = scanner.next();
+
+                Employee approverEmp = leaveManager.findEmployee(approverId);
+                ApprovingEmployee approvingEmployee = new ApprovingEmployee(approverEmp);
+
+                boolean result = approvingEmployee.approveRequest(leaveManager, requestId);
+                System.out.println();
+                if (result) {
+                    System.out.println("연차 승인이 완료되었습니다.");
+
+
+                }
+                else {
+                    System.out.println("연차 승인에 실패했습니다.");
+
+
+
+                }
+
+
+
+            }
+
+            // 6. 연차 반려
+            else if (menu == 6) {
+                System.out.print("반려 직원 사번: ");
+                String approverId = scanner.next();
+
+                System.out.print("반려할 신청 번호: ");
+                String requestId = scanner.next();
+
+
+                Employee approverEmp = leaveManager.findEmployee(approverId);
+                ApprovingEmployee approvingEmployee = new ApprovingEmployee(approverEmp);
+
+                boolean result = approvingEmployee.rejectRequest(leaveManager, requestId);
+                System.out.println();
+                if (result) {
+                    System.out.println("연차 반려가 완료되었습니다.");
+
+                }
+                else {
+                    System.out.println("연차 반려에 실패했습니다.");
+
+
+                }
+
+
+
+            }
+
             // 프로그램 종료
             else {
-                System.out.println("프로그램을 종료합니다.");
+                System.out.println("프로그램 종료");
                 break;
             }
 
